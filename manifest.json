@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Nhắc học • Facebook & TikTok",
+  "version": "1.0.0",
+  "description": "Nhắc bạn học trước khi vào Facebook hoặc TikTok. Bấm Continue hai lần để mở trang.",
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "content_scripts": [{
+    "matches": ["*://*.facebook.com/*", "*://*.tiktok.com/*"],
+    "js": ["giao-dien.js", "nhac-hoc.js"],
+    "run_at": "document_start",
+    "all_frames": false
+  }],
+  "web_accessible_resources": [{
+    "matches": ["*://*.facebook.com/*", "*://*.tiktok.com/*"],
+    "resources": ["assets/anh-goc.png", "assets/dong-co.webp", "assets/PatrickHand-Regular.ttf"]
+  }]
+}
